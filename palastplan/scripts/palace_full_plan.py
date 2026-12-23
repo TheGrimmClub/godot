@@ -6,7 +6,7 @@ import download_code
 
 import palace_floor_plan as plan
 
-sheet = canvas.Canvas("AB08-beispielpalast-uebersicht.pdf", pagesize=plan.A4)
+sheet = canvas.Canvas("AB08__Beispielpalast_Übersicht.pdf", pagesize=plan.A4)
 sheet.setTitle("AB08 – Mein Palast: Gesamtplan")
 plan.sheet = sheet
 plan.identifier = "AB08"
@@ -113,7 +113,7 @@ staircase_room(*rooms[4], 4)
 sheet.setFont("Helvetica", 9)
 sheet.drawString(half_width + 8 * mm, 9 * mm, "Quadrat: Raum · Tor: Portal · Stufen: Treppe")
 sheet.drawString(half_width + 8 * mm, 5 * mm, "Gleicher Buchstabe: Die Portale gehören zusammen.")
-download_code.draw(sheet, "AB08-beispielpalast-uebersicht.pdf", half_width + 40 * mm, 56 * mm, 30 * mm)
+download_code.draw(sheet, "AB08__Beispielpalast_Übersicht.pdf", half_width + 40 * mm, 56 * mm, 30 * mm)
 download_code.notice(sheet)
 finish_page()
 sheet.save()

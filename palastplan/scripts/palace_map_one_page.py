@@ -1,3 +1,5 @@
+from urllib.parse import quote
+
 from reportlab.graphics import renderPDF
 from reportlab.graphics.barcode import qr
 from reportlab.graphics.shapes import Drawing
@@ -7,11 +9,11 @@ from reportlab.pdfgen import canvas
 
 import download_code
 
-download_address = "https://github.com/TheGrimmClub/godot/raw/main/palastplan/AB01-palast-9-raeume.pdf"
+download_address = "https://github.com/TheGrimmClub/godot/raw/main/palastplan/AB01__Palast_9_Räume.pdf"
 page_width, page_height = A4
 margin = 16 * mm
 content_width = page_width - 2 * margin
-sheet = canvas.Canvas("AB01-palast-9-raeume.pdf", pagesize=A4)
+sheet = canvas.Canvas("AB01__Palast_9_Räume.pdf", pagesize=A4)
 sheet.setTitle("AB01" + " – Mein Palastplan")
 
 top = page_height - margin
@@ -89,7 +91,7 @@ for line in range(10):
 size = 32 * mm
 left_edge = margin + content_width - size
 bottom_edge = top - size - 3 * mm
-widget = qr.QrCodeWidget(download_address)
+widget = qr.QrCodeWidget(quote(download_address, safe=":/"))
 x0, y0, x1, y1 = widget.getBounds()
 drawing = Drawing(size, size, transform=[size / (x1 - x0), 0, 0, size / (y1 - y0), 0, 0])
 drawing.add(widget)

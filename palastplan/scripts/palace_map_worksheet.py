@@ -18,11 +18,11 @@ blank = options.blank
 page_width, page_height = A4
 margin = 18 * mm
 content_width = page_width - 2 * margin
-sheet = canvas.Canvas("AB04-palast-9-raeume-zum-ausfuellen.pdf" if blank else "AB03-palast-9-raeume-mit-beispiel.pdf", pagesize=A4)
+sheet = canvas.Canvas("AB04__Palast_9_Räume_zum_Ausfüllen.pdf" if blank else "AB03__Palast_9_Räume_mit_Beispiel.pdf", pagesize=A4)
 sheet.setTitle(("AB04" if blank else "AB03") + " – Mein Palastplan")
 
 top = page_height - margin
-download_file = "AB04-palast-9-raeume-zum-ausfuellen.pdf" if blank else "AB03-palast-9-raeume-mit-beispiel.pdf"
+download_file = "AB04__Palast_9_Räume_zum_Ausfüllen.pdf" if blank else "AB03__Palast_9_Räume_mit_Beispiel.pdf"
 sheet.setFont("Helvetica-Bold", 20)
 sheet.drawString(margin, top - 6 * mm, ("AB04" if blank else "AB03") + " – Mein Palastplan")
 sheet.setFont("Helvetica", 11)

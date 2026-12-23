@@ -1,5 +1,8 @@
 # Arbeitsblätter: Palastplan
 
+© 2026 Andreas Felix Häberle (alias Felix Jakob Grimm). Alle Rechte vorbehalten.
+Die MIT-Lizenz dieses Repositories gilt nicht für diesen Ordner.
+
 Die PDF-Dateien werden von den Python-Skripten in `scripts/` erzeugt.
 Sie brauchen das Paket `reportlab`. Führe sie in diesem Ordner aus:
 

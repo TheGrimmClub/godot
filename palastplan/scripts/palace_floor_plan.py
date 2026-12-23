@@ -12,9 +12,9 @@ basic_room = 3  # squares per side
 grid_left = (page_width - columns * square) / 2
 top = page_height - margin
 grid_top = top - 27 * mm
-sheet = canvas.Canvas("AB07-grundriss-mit-stockwerken.pdf", pagesize=A4)
+sheet = canvas.Canvas("AB07__Grundriss_mit_Stockwerken.pdf", pagesize=A4)
 identifier = "AB07"
-download_file = "AB07-grundriss-mit-stockwerken.pdf"
+download_file = "AB07__Grundriss_mit_Stockwerken.pdf"
 sheet.setTitle(identifier + " – Mein Palastplan")
 
 
