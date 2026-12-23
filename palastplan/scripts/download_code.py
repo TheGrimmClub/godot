@@ -16,12 +16,14 @@ def draw(sheet, file_name, right, top, size=24 * mm):
 
 
 NOTICE = "© 2026 Andreas Felix Häberle (alias Felix Jakob Grimm)"
+BOOK = "Zum Buch: „Godot für Anfänger – Baue den Palast deiner Träume!“"
 
 
 def notice(sheet):
-    """Copyright line at the bottom left of the page."""
+    """Book reference and copyright line at the bottom left of the page."""
     sheet.saveState()
     sheet.setFillGray(0.35)
     sheet.setFont("Helvetica", 8)
+    sheet.drawString(16 * mm, 8.5 * mm, BOOK)
     sheet.drawString(16 * mm, 5 * mm, NOTICE)
     sheet.restoreState()
