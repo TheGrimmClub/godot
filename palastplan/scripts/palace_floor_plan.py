@@ -175,8 +175,5 @@ def floor_page(floor):  # "ground", "upper", "tower" or None for the blank page
 
 
 if __name__ == "__main__":
-    floor_page("ground")
-    floor_page("upper")
-    floor_page("tower")
     floor_page(None)
     sheet.save()

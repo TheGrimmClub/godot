@@ -30,7 +30,7 @@ def position(x, y):
 left, middle, right = 22, 52, 82
 rooms = {1: (left, 116), 2: (middle, 116), 3: (right, 116),  # first row
          5: (right, 90),                                      # second row
-         4: (middle, 75), 6: (middle, 56), 7: (middle, 37), 8: (middle, 18)}   # one below the other
+         4: (middle, 84), 6: (middle, 62), 7: (middle, 40), 8: (middle, 19)}   # one below the other
 
 sheet.setFont("Helvetica-Bold", 12)
 sheet.drawString(half_width + 8 * mm, half_height - 14 * mm, "AB08 – Der ganze Palast als Graph")
@@ -53,19 +53,30 @@ def gate(x, y, name):
     sheet.drawCentredString(*position(x, y - 2.5), name)
 
 
+def door_gate(x, y):
+    sheet.setLineWidth(1.5)
+    sheet.setFillGray(1)
+    arch = sheet.beginPath()
+    arch.arc(*position(x - 3, y - 10), *position(x + 3, y + 3.5), startAng=0, extent=180)
+    arch.close()
+    sheet.drawPath(arch, stroke=1, fill=1)
+    sheet.line(*position(x - 4, y - 3.25), *position(x + 4, y - 3.25))
+    sheet.setFillGray(0)
+
+
 sheet.setDash(3, 2)
 sheet.line(*position(left, 116), *position(left, 92))          # room 1 to portal A
-sheet.line(*position(right - 18, 90), *position(right, 90))    # room 5 to portal A
+sheet.line(*position(right - 16, 90), *position(right, 90))    # room 5 to portal A
 sheet.line(*position(right, 116), *position(right, 102))       # room 3 to portal B*
 sheet.line(*position(right, 90), *position(right, 70))         # room 5 to portal B*
 sheet.setDash()
 gate(left, 92, "A")
-gate(right - 18, 90, "A")
+gate(right - 16, 90, "A")
 gate(right, 102, "B*")
 gate(right, 70, "B*")
 # doors along the first row: a gate without a letter
-gate((left + middle) / 2, 116, "")
-gate((middle + right) / 2, 116, "")
+door_gate((left + middle) / 2, 116)
+door_gate((middle + right) / 2, 116)
 
 # rooms: squares with their number
 for room, (x, y) in rooms.items():
@@ -96,6 +107,8 @@ def staircase_room(x, y, number):
 
 staircase_room(*rooms[4], 4)
 staircase_room(*rooms[7], 7)
+for height in (100, 72.5, 51.5, 29):  # doors 2-4, 4-6, 6-7 and 7-8
+    door_gate(middle, height)
 
 sheet.setFont("Helvetica", 9)
 sheet.drawString(half_width + 8 * mm, 9 * mm, "Quadrat: Raum · Tor: Tür · Stufen: Treppe")
