@@ -9,6 +9,12 @@ Die Lizenz liegt in jedem Ordner in `License.txt`.
 | `kenney-roguelike-indoors` | 2D | Innenräume, Kacheln 16 × 16 Pixel, 1 Pixel Rand |
 | `kenney-mini-dungeon` | 3D | Modelle im GLB-Format |
 
+## Figuren
+
+`32-characters` enthält Pixelfiguren als PNG (`Females`, `Males` und alle zusammen in `All.png`).
+Das Paket nennt weder Autor noch Lizenz. Es ist nicht Teil der CC0-Pakete von Kenney,
+und die Lizenz dieses Repositories gilt nicht dafür.
+
 ## In Godot verwenden
 
 1. Kopiere den gewünschten Ordner in Deinen Projektordner.
