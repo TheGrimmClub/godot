@@ -63,6 +63,9 @@ gate(left, 92, "A")
 gate(right - 18, 90, "A")
 gate(right, 102, "B*")
 gate(right, 70, "B*")
+# doors along the first row: a gate without a letter
+gate((left + middle) / 2, 116, "")
+gate((middle + right) / 2, 116, "")
 
 # rooms: squares with their number
 for room, (x, y) in rooms.items():
@@ -95,8 +98,8 @@ staircase_room(*rooms[4], 4)
 staircase_room(*rooms[7], 7)
 
 sheet.setFont("Helvetica", 9)
-sheet.drawString(half_width + 8 * mm, 9 * mm, "Quadrat: Raum · Tor: Portal · Stufen: Treppe")
-sheet.drawString(half_width + 8 * mm, 5 * mm, "Gleicher Buchstabe: Die Portale gehören zusammen.")
+sheet.drawString(half_width + 8 * mm, 9 * mm, "Quadrat: Raum · Tor: Tür · Stufen: Treppe")
+sheet.drawString(half_width + 8 * mm, 5 * mm, "Tor mit Buchstabe: Portal. Gleiche gehören zusammen.")
 download_code.draw(sheet, "AB08__Beispielpalast_Übersicht.pdf", half_width + 40 * mm, 56 * mm, 30 * mm)
 download_code.notice(sheet)
 finish_page()
