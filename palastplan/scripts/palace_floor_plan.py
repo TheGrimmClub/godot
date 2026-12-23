@@ -77,11 +77,13 @@ def stairs():
     sheet.drawCentredString(point(5.5, 6)[0], point(5.5, 6)[1] + 2 * mm, "hoch")
 
 
-def stair_reference(text):
-    # step symbol: the full staircase is only drawn where it starts
-    step_symbol(*point(8, 5))
-    sheet.setFont("Helvetica", 8)
-    sheet.drawCentredString(point(8, 6)[0], point(8, 6)[1] + 3 * mm, text)
+def stair_room(column, row, height, number):
+    # a staircase is a narrow room of its own, one square wide
+    room(column, row, 1, height, number)
+    sheet.setLineWidth(1)
+    for step in range(int((height - 1) / 0.35)):
+        y = row + 0.9 + step * 0.35
+        sheet.line(*point(column + 0.15, y), *point(column + 0.85, y))
 
 
 def floor_page(floor):  # "ground", "upper", "tower" or None for the blank page
@@ -129,11 +131,15 @@ def floor_page(floor):  # "ground", "upper", "tower" or None for the blank page
         room(0, 0, 12, 2, 5)             # one very long room
         portal(1.5, 1.5, "A")            # same places as on the ground floor
         portal(10.5, 1.5, "B*")
-        room(6, 3, 3, 3, 6)              # where the stairs arrive, and go on into the tower
-        stair_reference("Treppe: 4 und 7")
+        stair_room(5, 3, 3, 4)           # upper end of staircase 4
+        room(6, 3, 3, 3, 6)
+        stair_room(9, 3, 4, 7)           # staircase 7 leads on into the tower
+        door(6, 5.4, vertical=True)
+        door(9, 3.6, vertical=True)
     if floor == "tower":
-        room(6, 3, 3, 3, 7)              # the tower continues above room 6
-        stair_reference("Treppe: 6")
+        room(6, 3, 3, 3, 8)              # the tower room
+        stair_room(9, 4, 2, 7)           # upper end of staircase 7
+        door(9, 5.4, vertical=True)
 
     legend_y = grid_top - rows * square - 7 * mm
     sheet.setFont("Helvetica", 11)
@@ -149,9 +155,9 @@ def floor_page(floor):  # "ground", "upper", "tower" or None for the blank page
     # list of connections: the palace as a graph
     table_top = legend_y - 13 * mm
     column_width = (page_width - 2 * margin) / 2
-    entries = {"ground": ("1 – 2  Tür", "2 – 3  Tür", "2 – 4  Tür", "1 – 5  Portal A", "3 – 5  Portal B*", "4 – 6  Treppe"),
-               "upper": ("5 – 1  Portal A", "5 – 3  Portal B*", "6 – 4  Treppe", "6 – 7  Treppe"),
-               "tower": ("7 – 6  Treppe",)}.get(floor, ())
+    entries = {"ground": ("1 – 2  Tür", "2 – 3  Tür", "2 – 4  Tür", "1 – 5  Portal A", "3 – 5  Portal B*"),
+               "upper": ("5 – 1  Portal A", "5 – 3  Portal B*", "6 – 4  Tür", "6 – 7  Tür"),
+               "tower": ("8 – 7  Tür",)}.get(floor, ())
     sheet.setFont("Helvetica-Bold", 11)
     sheet.drawString(margin, table_top, "Verbindungen (von Raum – nach Raum, Tür, Portal oder Treppe)")
     for index in range(8):

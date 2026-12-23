@@ -30,13 +30,13 @@ def position(x, y):
 left, middle, right = 22, 52, 82
 rooms = {1: (left, 116), 2: (middle, 116), 3: (right, 116),  # first row
          5: (right, 90),                                      # second row
-         4: (middle, 68), 6: (middle, 44), 7: (middle, 20)}   # one below the other
+         4: (middle, 75), 6: (middle, 56), 7: (middle, 37), 8: (middle, 18)}   # one below the other
 
 sheet.setFont("Helvetica-Bold", 12)
 sheet.drawString(half_width + 8 * mm, half_height - 14 * mm, "AB08 – Der ganze Palast als Graph")
 
 sheet.setLineWidth(1.5)
-for first, second in ((1, 2), (2, 3), (2, 4), (4, 6), (6, 7)):
+for first, second in ((1, 2), (2, 3), (2, 4), (4, 6), (6, 7), (7, 8)):
     sheet.line(*position(*rooms[first]), *position(*rooms[second]))
 
 # portals: a gate (ellipse standing on a straight line), referenced at both ends
@@ -66,7 +66,7 @@ gate(right, 70, "B*")
 
 # rooms: squares with their number
 for room, (x, y) in rooms.items():
-    if room == 4:
+    if room in (4, 7):
         continue  # drawn as a staircase below
     sheet.setLineWidth(1.5)
     sheet.setFillGray(1)
@@ -74,24 +74,7 @@ for room, (x, y) in rooms.items():
     sheet.setFillGray(0)
     sheet.setFont("Helvetica-Bold", 13)
     sheet.drawCentredString(*position(x, y - 1.7), str(room))
-# staircases: three steps, sitting on the link between two rooms
-def steps(x, y):
-    sheet.setLineWidth(1.5)
-    path = sheet.beginPath()
-    path.moveTo(*position(x - 4.5, y - 4))
-    for step in range(3):
-        path.lineTo(*position(x - 4.5 + step * 3, y - 4 + (step + 1) * 2.7))
-        path.lineTo(*position(x - 4.5 + (step + 1) * 3, y - 4 + (step + 1) * 2.7))
-    path.lineTo(*position(x + 4.5, y - 4))
-    path.close()
-    sheet.setFillGray(1)
-    sheet.drawPath(path, stroke=1, fill=1)
-    sheet.setFillGray(0)
-
-
-steps(middle, 32)  # between 6 and 7
-
-
+# staircases are rooms of their own, drawn as steps with their number inside
 def staircase_room(x, y, number):
     sheet.setLineWidth(1.5)
     path = sheet.beginPath()
@@ -109,6 +92,7 @@ def staircase_room(x, y, number):
 
 
 staircase_room(*rooms[4], 4)
+staircase_room(*rooms[7], 7)
 
 sheet.setFont("Helvetica", 9)
 sheet.drawString(half_width + 8 * mm, 9 * mm, "Quadrat: Raum · Tor: Portal · Stufen: Treppe")
