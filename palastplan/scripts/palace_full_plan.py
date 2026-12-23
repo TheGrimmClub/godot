@@ -4,7 +4,7 @@ from reportlab.pdfgen import canvas
 
 import palace_floor_plan as plan
 
-sheet = canvas.Canvas("eight-palace-example-overview.pdf", pagesize=plan.A4)
+sheet = canvas.Canvas("AB08-beispielpalast-uebersicht.pdf", pagesize=plan.A4)
 sheet.setTitle("Mein Palast: Gesamtplan")
 plan.sheet = sheet
 finish_page = sheet.showPage
@@ -39,11 +39,14 @@ for first, second in ((1, 2), (2, 3), (2, 4), (4, 6), (6, 7)):
 def gate(x, y, name):
     sheet.setLineWidth(1.5)
     sheet.setFillGray(1)
-    sheet.ellipse(*position(x - 3.5, y - 5), *position(x + 3.5, y + 5), stroke=1, fill=1)
+    arch = sheet.beginPath()
+    arch.arc(*position(x - 4.5, y - 15), *position(x + 4.5, y + 5), startAng=0, extent=180)
+    arch.close()
+    sheet.drawPath(arch, stroke=1, fill=1)
     sheet.line(*position(x - 6, y - 5), *position(x + 6, y - 5))
     sheet.setFillGray(0)
     sheet.setFont("Helvetica-Bold", 10)
-    sheet.drawCentredString(*position(x, y - 1.3), name)
+    sheet.drawCentredString(*position(x, y - 2.5), name)
 
 
 sheet.setDash(3, 2)
@@ -59,6 +62,8 @@ gate(right, 70, "B*")
 
 # rooms: squares with their number
 for room, (x, y) in rooms.items():
+    if room == 4:
+        continue  # drawn as a staircase below
     sheet.setLineWidth(1.5)
     sheet.setFillGray(1)
     sheet.rect(*position(x - 5, y - 5), 10 * mm, 10 * mm, stroke=1, fill=1)
@@ -80,8 +85,26 @@ def steps(x, y):
     sheet.setFillGray(0)
 
 
-steps(middle, 56)  # between 4 and 6
 steps(middle, 32)  # between 6 and 7
+
+
+def staircase_room(x, y, number):
+    sheet.setLineWidth(1.5)
+    path = sheet.beginPath()
+    path.moveTo(*position(x - 7, y - 6))
+    for step in range(3):
+        path.lineTo(*position(x - 7 + step * 14 / 3, y - 6 + (step + 1) * 4))
+        path.lineTo(*position(x - 7 + (step + 1) * 14 / 3, y - 6 + (step + 1) * 4))
+    path.lineTo(*position(x + 7, y - 6))
+    path.close()
+    sheet.setFillGray(1)
+    sheet.drawPath(path, stroke=1, fill=1)
+    sheet.setFillGray(0)
+    sheet.setFont("Helvetica-Bold", 13)
+    sheet.drawCentredString(*position(x + 1.5, y - 4), str(number))
+
+
+staircase_room(*rooms[4], 4)
 
 sheet.setFont("Helvetica", 9)
 sheet.drawString(half_width + 8 * mm, 9 * mm, "Quadrat: Raum · Tor: Portal · Stufen: Treppe")

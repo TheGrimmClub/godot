@@ -10,7 +10,7 @@ basic_room = 3  # squares per side
 grid_left = (page_width - columns * square) / 2
 top = page_height - margin
 grid_top = top - 27 * mm
-sheet = canvas.Canvas("seven-floor-plan.pdf", pagesize=A4)
+sheet = canvas.Canvas("AB07-grundriss-mit-stockwerken.pdf", pagesize=A4)
 sheet.setTitle("Mein Palastplan")
 
 
@@ -39,11 +39,14 @@ def portal(column, row, name):
     x, y = point(column, row)
     sheet.setLineWidth(1.5)
     sheet.setFillGray(1)
-    sheet.ellipse(x - 4.2 * mm, y - 6 * mm, x + 4.2 * mm, y + 6 * mm, stroke=1, fill=1)
+    arch = sheet.beginPath()
+    arch.arc(x - 5 * mm, y - 18 * mm, x + 5 * mm, y + 6 * mm, startAng=0, extent=180)
+    arch.close()
+    sheet.drawPath(arch, stroke=1, fill=1)
     sheet.line(x - 7 * mm, y - 6 * mm, x + 7 * mm, y - 6 * mm)
     sheet.setFillGray(0)
     sheet.setFont("Helvetica-Bold", 11)
-    sheet.drawCentredString(x, y - 1.5 * mm, name)
+    sheet.drawCentredString(x, y - 3 * mm, name)
 
 
 def step_symbol(x, y):
@@ -64,34 +67,17 @@ def step_symbol(x, y):
 def stairs():
     sheet.setLineWidth(1)
     for step in range(7):
-        sheet.line(*point(4.15, 3.1 + step * 0.35), *point(4.85, 3.1 + step * 0.35))
+        sheet.line(*point(5.15, 3.1 + step * 0.35), *point(5.85, 3.1 + step * 0.35))
     sheet.setFont("Helvetica", 8)
-    sheet.drawCentredString(point(4.5, 6)[0], point(4.5, 6)[1] + 5 * mm, "Treppe")
-    sheet.drawCentredString(point(4.5, 6)[0], point(4.5, 6)[1] + 2 * mm, "hoch")
-
-
-def winding_stairs():
-    # one square wide, running around the tower room; the corners stay as landings
-    x, y = point(2, 7)
-    sheet.setLineWidth(2)
-    sheet.rect(x, y, 5 * square, 5 * square, stroke=1, fill=0)
-    sheet.setLineWidth(1)
-    for step in range(9):
-        along = 3.1 + step * 0.35
-        sheet.line(*point(along, 2), *point(along, 3))   # top side
-        sheet.line(*point(2, along), *point(3, along))   # left side
-        sheet.line(*point(6, along), *point(7, along))   # right side
-        if not 4 < along < 5:                            # gap where the stairs arrive
-            sheet.line(*point(along, 6), *point(along, 7))
-    sheet.setFont("Helvetica", 8)
-    sheet.drawCentredString(point(4.5, 6.5)[0], point(4.5, 6.5)[1] - 1 * mm, "von 6")
+    sheet.drawCentredString(point(5.5, 6)[0], point(5.5, 6)[1] + 5 * mm, "Treppe")
+    sheet.drawCentredString(point(5.5, 6)[0], point(5.5, 6)[1] + 2 * mm, "hoch")
 
 
 def stair_reference(text):
     # step symbol: the full staircase is only drawn where it starts
-    step_symbol(*point(4.5, 5))
+    step_symbol(*point(8, 5))
     sheet.setFont("Helvetica", 8)
-    sheet.drawCentredString(point(4.5, 6)[0], point(4.5, 6)[1] + 3 * mm, text)
+    sheet.drawCentredString(point(8, 6)[0], point(8, 6)[1] + 3 * mm, text)
 
 
 def floor_page(floor):  # "ground", "upper", "tower" or None for the blank page
@@ -127,11 +113,11 @@ def floor_page(floor):  # "ground", "upper", "tower" or None for the blank page
         room(0, 0, 3, 3, 1)              # basic room
         room(3, 1, 6, 1, 2)              # long hallway
         room(9, 0, 3, 3, 3)              # basic room
-        room(4, 2, 1, 4, 4)              # staircase
+        room(5, 2, 1, 4, 4)              # staircase
         stairs()
         door(3, 1.5, vertical=True)
         door(9, 1.5, vertical=True)
-        door(4.5, 2, vertical=False)
+        door(5.5, 2, vertical=False)
         portal(1.5, 1.5, "A")
         portal(10.5, 1.5, "B*")
 
@@ -139,12 +125,11 @@ def floor_page(floor):  # "ground", "upper", "tower" or None for the blank page
         room(0, 0, 12, 2, 5)             # one very long room
         portal(1.5, 1.5, "A")            # same places as on the ground floor
         portal(10.5, 1.5, "B*")
-        room(3, 3, 3, 3, 6)              # where the stairs arrive, and go on into the tower
+        room(6, 3, 3, 3, 6)              # where the stairs arrive, and go on into the tower
         stair_reference("Treppe: 4 und 7")
     if floor == "tower":
-        room(3, 3, 3, 3, 7)              # the tower continues above room 6
-        winding_stairs()                 # goes around room 7
-        door(4.5, 3, vertical=False)
+        room(6, 3, 3, 3, 7)              # the tower continues above room 6
+        stair_reference("Treppe: 6")
 
     legend_y = grid_top - rows * square - 7 * mm
     sheet.setFont("Helvetica", 11)
