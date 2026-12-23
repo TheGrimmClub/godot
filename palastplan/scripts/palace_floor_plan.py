@@ -133,12 +133,12 @@ def floor_page(floor):  # "ground", "upper", "tower" or None for the blank page
         portal(10.5, 1.5, "B*")
         stair_room(5, 3, 3, 4)           # upper end of staircase 4
         room(6, 3, 3, 3, 6)
-        stair_room(9, 3, 4, 7)           # staircase 7 leads on into the tower
+        stair_room(9, 3, 3, 7)           # staircase 7 leads on into the tower
         door(6, 5.4, vertical=True)
         door(9, 3.6, vertical=True)
     if floor == "tower":
         room(6, 3, 3, 3, 8)              # the tower room
-        stair_room(9, 4, 2, 7)           # upper end of staircase 7
+        stair_room(9, 3, 3, 7)           # upper end of staircase 7
         door(9, 5.4, vertical=True)
 
     legend_y = grid_top - rows * square - 7 * mm
