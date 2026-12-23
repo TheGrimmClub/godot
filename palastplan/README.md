@@ -8,6 +8,7 @@ Sie brauchen das Paket `reportlab`. Führe sie in diesem Ordner aus:
 
 ```bash
 pip install reportlab
+python3 scripts/checklist.py
 python3 scripts/palace_map_worksheet.py
 python3 scripts/palace_map_worksheet.py --blank
 python3 scripts/palace_map_worksheet_4x4.py
