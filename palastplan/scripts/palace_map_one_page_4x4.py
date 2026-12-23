@@ -5,16 +5,18 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.pdfgen import canvas
 
+import download_code
+
 download_address = "https://github.com/TheGrimmClub/godot/raw/main/palastplan/AB02-palast-16-raeume.pdf"
 page_width, page_height = A4
 margin = 16 * mm
 content_width = page_width - 2 * margin
 sheet = canvas.Canvas("AB02-palast-16-raeume.pdf", pagesize=A4)
-sheet.setTitle("Mein Palastplan")
+sheet.setTitle("AB02" + " – Mein Palastplan")
 
 top = page_height - margin
 sheet.setFont("Helvetica-Bold", 20)
-sheet.drawString(margin, top - 6 * mm, "Mein Palastplan")
+sheet.drawString(margin, top - 6 * mm, "AB02" + " – Mein Palastplan")
 sheet.setFont("Helvetica", 11)
 for number, text in enumerate((
         "1. Schreibe in jeden Durchgang, den Du willst, seine Nummer.",
@@ -96,4 +98,5 @@ renderPDF.draw(drawing, sheet, left_edge, bottom_edge)
 sheet.setFont("Helvetica-Bold", 11)
 sheet.drawCentredString(left_edge + size / 2, bottom_edge + size + 1 * mm, "Zum Ausdrucken")
 sheet.setFont("Helvetica", 8)
+download_code.notice(sheet)
 sheet.save()

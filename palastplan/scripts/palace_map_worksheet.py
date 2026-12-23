@@ -7,6 +7,8 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.pdfgen import canvas
 
+import download_code
+
 parser = argparse.ArgumentParser()
 parser.add_argument("--blank", action="store_true", help="leave out all examples")
 parser.add_argument("--download-address", help="web address to print as a QR code")
@@ -17,13 +19,14 @@ page_width, page_height = A4
 margin = 18 * mm
 content_width = page_width - 2 * margin
 sheet = canvas.Canvas("AB04-palast-9-raeume-zum-ausfuellen.pdf" if blank else "AB03-palast-9-raeume-mit-beispiel.pdf", pagesize=A4)
-sheet.setTitle("Mein Palastplan")
+sheet.setTitle(("AB04" if blank else "AB03") + " – Mein Palastplan")
 
 top = page_height - margin
+download_file = "AB04-palast-9-raeume-zum-ausfuellen.pdf" if blank else "AB03-palast-9-raeume-mit-beispiel.pdf"
 sheet.setFont("Helvetica-Bold", 20)
-sheet.drawString(margin, top - 6 * mm, "Mein Palastplan")
+sheet.drawString(margin, top - 6 * mm, ("AB04" if blank else "AB03") + " – Mein Palastplan")
 sheet.setFont("Helvetica", 11)
-sheet.drawRightString(page_width - margin, top - 6 * mm, "Name: ______________________")
+sheet.drawRightString(page_width - margin - 27 * mm, top - 6 * mm, "Name: ______________________")
 sheet.drawString(margin, top - 14 * mm, "1. Schreibe in jeden Durchgang, den Du willst, eine Zahl und zeichne Portale ein.")
 sheet.drawString(margin, top - 19.5 * mm, "2. Plane sie auf Seite 2." + ("" if blank else " Beispiel: 12 verbindet Raum 1 und Raum 2."))
 
@@ -84,11 +87,13 @@ sheet.circle(margin + 79 * mm, legend_y + 1.3 * mm, 3 * mm)
 sheet.drawCentredString(margin + 79 * mm, legend_y, "A")
 sheet.drawString(margin, legend_y - 7 * mm, "Zwei Portale mit demselben Buchstaben gehören zusammen.")
 sheet.drawString(margin, legend_y - 14 * mm, "X im Durchgang: Hier baue ich keine Tür.")
+download_code.draw(sheet, download_file, page_width - margin, page_height - 8 * mm)
+download_code.notice(sheet)
 sheet.showPage()
 
 # page 2: table from room (rows) to room (columns)
 sheet.setFont("Helvetica-Bold", 20)
-sheet.drawString(margin, top - 6 * mm, "Meine Türen und Portale")
+sheet.drawString(margin, top - 6 * mm, ("AB04" if blank else "AB03") + " – Meine Türen und Portale")
 sheet.setFont("Helvetica", 11)
 sheet.drawString(margin, top - 15 * mm, "Von welchem Raum (links) kommst Du in welchen Raum (oben)?")
 sheet.drawString(margin, top - 21 * mm, "Schreibe die Nummer der Tür oder des Portals in das Feld.")
@@ -130,5 +135,7 @@ if options.download_address:  # QR code at the bottom right of page 2
     drawing.add(widget)
     renderPDF.draw(drawing, sheet, page_width - margin - size, margin)
     sheet.drawRightString(page_width - margin - size - 3 * mm, margin + size / 2, "Blatt herunterladen:")
+download_code.draw(sheet, download_file, page_width - margin, page_height - 8 * mm)
+download_code.notice(sheet)
 sheet.save()
 

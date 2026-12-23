@@ -2,6 +2,8 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.pdfgen import canvas
 
+import download_code
+
 page_width, page_height = A4
 margin = 16 * mm
 square = 14 * mm
@@ -11,7 +13,9 @@ grid_left = (page_width - columns * square) / 2
 top = page_height - margin
 grid_top = top - 27 * mm
 sheet = canvas.Canvas("AB07-grundriss-mit-stockwerken.pdf", pagesize=A4)
-sheet.setTitle("Mein Palastplan")
+identifier = "AB07"
+download_file = "AB07-grundriss-mit-stockwerken.pdf"
+sheet.setTitle(identifier + " – Mein Palastplan")
 
 
 def point(column, row):
@@ -82,9 +86,9 @@ def stair_reference(text):
 
 def floor_page(floor):  # "ground", "upper", "tower" or None for the blank page
     sheet.setFont("Helvetica-Bold", 20)
-    sheet.drawString(margin, top - 6 * mm, "Mein Palastplan")
+    sheet.drawString(margin, top - 6 * mm, identifier + " – Mein Palastplan")
     sheet.setFont("Helvetica", 11)
-    sheet.drawRightString(page_width - margin, top - 6 * mm, "Name: ______________________")
+    sheet.drawRightString(page_width - margin - 27 * mm, top - 6 * mm, "Name: ______________________")
     x = margin
     sheet.drawString(x, top - 14 * mm, "Stockwerk:")
     for offset, label, chosen in ((24, "Erdgeschoss", floor == "ground"), (55, "Obergeschoss", floor == "upper"), (88, "Turm", floor == "tower")):
@@ -158,6 +162,9 @@ def floor_page(floor):  # "ground", "upper", "tower" or None for the blank page
         if index < len(entries):
             sheet.setFont("Helvetica-Oblique", 11)
             sheet.drawString(x + 2 * mm, y, entries[index])
+    if download_file:
+        download_code.draw(sheet, download_file, page_width - margin, page_height - 8 * mm)
+        download_code.notice(sheet)
     sheet.showPage()
 
 
