@@ -16,7 +16,7 @@ blank = options.blank
 page_width, page_height = A4
 margin = 18 * mm
 content_width = page_width - 2 * margin
-sheet = canvas.Canvas("AB04-neun-raeume-zum-ausfuellen.pdf" if blank else "AB03-neun-raeume-mit-beispiel.pdf", pagesize=A4)
+sheet = canvas.Canvas("AB04-palast-9-raeume-zum-ausfuellen.pdf" if blank else "AB03-palast-9-raeume-mit-beispiel.pdf", pagesize=A4)
 sheet.setTitle("Mein Palastplan")
 
 top = page_height - margin

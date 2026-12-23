@@ -5,11 +5,11 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.pdfgen import canvas
 
-download_address = "https://github.com/TheGrimmClub/godot/raw/main/palastplan/AB02-sechzehn-raeume.pdf"
+download_address = "https://github.com/TheGrimmClub/godot/raw/main/palastplan/AB02-palast-16-raeume.pdf"
 page_width, page_height = A4
 margin = 16 * mm
 content_width = page_width - 2 * margin
-sheet = canvas.Canvas("AB02-sechzehn-raeume.pdf", pagesize=A4)
+sheet = canvas.Canvas("AB02-palast-16-raeume.pdf", pagesize=A4)
 sheet.setTitle("Mein Palastplan")
 
 top = page_height - margin
